@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "my-project-30943fgya-bot-drive",
+  "private_key_id": "1bd2f68af8eefce43f0e987988264aa83d50d7ab",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDD7uETDDlF32nL\nHVs4uRhqp0BVza0xlQ3Zdf7sQIin32vIEOhEgc7WIUqJUAM9JZx2K/9DzPGLy+Fj\nY2b6F1jxEw3wyjaiUMHJp2RgaKwzA3oKuuknxlT48SBwqYwYgqxouwP3TkjaF6Ik\nFA/lJlNAMw2Hc37A051Ye73vhDcGehdrBwFBTHs7cWiELCuA4bB9Gw4s79z6CEeX\nF737giR6QQiWscaJSH72IJq4sq5kpkIn6+SSJlGMTqlYl67rlurpDJhSLQTZBr/2\n5VPqx6Z112/s1Tj/S89HXAsz8pLs1hQZxG4zXk8ZfrRKAr+otzCtXbKVf6JcwVp1\ns0j/9/onAgMBAAECggEACjPDk37U8p71/sYKDHOS4mbQEkex532H6ZVbz0hy9S7M\niW/b8ElEEGFOZMT+Ti5JrduPoKOoxis5ErhH0ejqUC86UBnva1dCJ/Jn5x88LDHX\npnxiDJimrwm7MzKY4WPYf2GRjMyOPZDyd+d1hmyO9C5UW4O3i2nZbRSQaMrdJKCa\nYD5UE3a/SNxLvjmjV4mtorxMUL7Phpf/dE+bQbhUltOej4qTQXdS4aSu54giReWU\nyu493HXPcA2VEiSAnLwfGGfdk7WnagQCXJ0O/7iMj8WuCSJFB5HAnKmuB7ZZGZ6J\n7+iEtgdlEhiod8N39hf3SuAQjp8UnbNNGMtaVmqKdQKBgQD79M22ObIbQ+7dCONL\nVlnLSwt1TB1k92bAzWwLlirhdohkZWIIbVbhUr9Sp5JnDmCRykcrue58qX/ZdXF8\njzm8jCdauzUoKOLoMYPlll17a2WKCvIHNcoASVY7oI4RzuMYrfQCSfcVl7+SfSRL\npytAVnux4X9CeATKgTDXvB/VJQKBgQDHE+WfqnsmC2vYEt47aahAr9WHeH/tpWs/\nRavhG5dhFcj3YDmqOehcyY86BbhuMbYzwm2Py2CJY+myY2M0eyQ3qcEyEZsXtvjx\nCwDpVryXkXWzaLXCNZ/zy40N7I+d0F6qqvufhVIjE7cQEHcZOq20ov/nEgbO7+IM\nl0P61BN+WwKBgApxDsVqhrMSkaefYqwQnBAMwCDQUreIeT2sRboFMym829ItUW6/\n+UXFRCCMyUh0FBR2qZRqVDPeYmoEr/tVhDMIK+lasM1FRIIS60BshttCjCa4ZWdf\nF0wDvgsikEC0rjyrmN0va4n9i/bqMMLh3qz/6Ihqq/d5OdmamQeXyEnxAoGAeNQB\nvav6fLfX59hj28mgHkranhOsCbAp7Mg7rzBQ69MOG97igQgOmSqY7M2GCBPSE45B\nc1IsMJdcwzIBh1vqOoKkyN/Ys0cRxzM3hWhopNHbj13RW6OyhoUYAsh+znkmzA1l\nFYgUt0eDB5QGxWBRB98a1MOjMDx2hc/VqcrIXhsCgYAfXhFmngI4etegW36As6oi\nrfELkqJTM6B4xZY7xrQ8mjVcVlJCO/2ifzqtRPjfhWMFfWqjiyKx2vxJ32AJrY7H\nO6qiA/6H9w7kbssvjWsyaDLXIB1qKp+FpI2s4oR4CnE5ZPe+t4nTsnweu06hBB4r\nnWlxMQcwSTsARH3n1gwtBQ==\n-----END PRIVATE KEY-----\n",
+  "client_email": "fgya-drive-bot@my-project-30943fgya-bot-drive.iam.gserviceaccount.com",
+  "client_id": "115815572985556612231",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/fgya-drive-bot%40my-project-30943fgya-bot-drive.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
