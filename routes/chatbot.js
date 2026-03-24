@@ -57,6 +57,13 @@ function obtenerTelefonoNotificacion(especialistaId) {
   return TELEFONOS_NOTIFICACION[especialistaId] || TELEFONOS_NOTIFICACION["default"];
 }
 
+// ============================================
+// 💬 SISTEMA DE REGISTRO Y EXPORTACIÓN DE CHATS
+// ============================================
+const registroChats = {};
+const FOLDER_ID_CHATS = '1rRrwA2z_LXhZX6OV5fVcm1BBT-EyV0DZ'; // Carpeta "Pruebas estadía"
+const MINUTOS_EXPORTAR = 360; // ← Cambia este número para pruebas (en producción usa 360 para 6 horas)
+
 // === FUNCIÓN PARA REGISTRAR GRUPO AUTOMÁTICAMENTE ===
 async function registrarGrupoAutomaticamente(client, grupoId) {
   try {
@@ -953,6 +960,59 @@ module.exports = (client, empresaInfo) => {
     console.log(`   • ${id}: ${telefono}`);
   });
 
+  // ============================================
+  // ⏱️ EXPORTAR CHATS A GOOGLE DRIVE CADA X MINUTOS
+  // ============================================
+  setInterval(async () => {
+    console.log(`📤 Iniciando exportación de chats a Drive... (cada ${MINUTOS_EXPORTAR} min)`);
+    const fecha = new Date().toLocaleString('es-MX').replace(/[/: ,]/g, '-');
+    let archivosSubidos = 0;
+
+    for (const [chatId, mensajes] of Object.entries(registroChats)) {
+      if (!mensajes || mensajes.length === 0) continue;
+
+      try {
+        const contenido = mensajes.join('\n');
+        const idLimpio = chatId.replace('@c.us', '').replace('@g.us', '');
+        const fileName = `chat_${idLimpio}_${fecha}.txt`;
+        const chatsDir = path.join(__dirname, '..', 'chats');
+        const filePath = path.join(chatsDir, fileName);
+
+        // Crear carpeta local si no existe
+        if (!fs.existsSync(chatsDir)) {
+          fs.mkdirSync(chatsDir, { recursive: true });
+        }
+
+        // Guardar archivo local temporalmente
+        fs.writeFileSync(filePath, contenido, 'utf8');
+        console.log(`💾 Archivo creado: ${fileName} (${mensajes.length} mensajes)`);
+
+        // Subir a la carpeta específica de Drive usando googleDriveUtils
+        try {
+          await googleDriveUtils.subirArchivo(fileName, filePath, FOLDER_ID_CHATS);
+
+          console.log(`✅ Chat subido a Drive: ${fileName}`);
+
+          // Borrar archivo local después de subir
+          fs.unlinkSync(filePath);
+          archivosSubidos++;
+
+          // Limpiar registro de ese chat después de exportar
+          registroChats[chatId] = [];
+
+        } catch (driveErr) {
+          console.error(`❌ Error al subir chat a Drive:`, driveErr.message);
+        }
+
+      } catch (err) {
+        console.error(`❌ Error al exportar chat ${chatId}:`, err.message);
+      }
+    }
+
+    console.log(`✅ Exportación completada. Archivos subidos: ${archivosSubidos}`);
+
+  }, MINUTOS_EXPORTAR * 60 * 1000);
+
   client.onMessage(async (message) => {
     if (!message) {
       console.warn("⚠️ Mensaje nulo recibido");
@@ -961,6 +1021,21 @@ module.exports = (client, empresaInfo) => {
 
     if (message.fromMe) {
       return;
+    }
+
+    // ============================================
+    // 📝 REGISTRAR MENSAJE EN EL HISTORIAL DE CHATS
+    // ============================================
+    try {
+      const chatId = message.from;
+      const remitente = message.author || message.from;
+      const hora = new Date().toLocaleString('es-MX');
+      const textoMensaje = message.body || message.caption || `[${message.type || 'archivo'}]`;
+
+      if (!registroChats[chatId]) registroChats[chatId] = [];
+      registroChats[chatId].push(`[${hora}] ${remitente}: ${textoMensaje}`);
+    } catch (regErr) {
+      console.warn("⚠️ No se pudo registrar mensaje en historial:", regErr.message);
     }
 
    // ===============================
@@ -1037,9 +1112,13 @@ if (esPDF) {
   extension = 'pdf';
 } else {
   const mediaData = await client.decryptMedia(message);
-  const mimeType = mediaData.split(';')[0].split(':')[1];
-  extension = mimeType.split('/')[1] || 'bin';
-  buffer = Buffer.from(mediaData.split(',')[1], 'base64');
+  if (Buffer.isBuffer(mediaData)) {
+    buffer = mediaData;
+  } else {
+    const mimeType = mediaData.split(';')[0].split(':')[1];
+    buffer = Buffer.from(mediaData.split(',')[1], 'base64');
+  }
+  extension = message.mimetype ? message.mimetype.split('/')[1] : 'jpeg';
 }
 
     // ===== RUTA =====

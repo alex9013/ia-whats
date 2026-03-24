@@ -826,6 +826,44 @@
         "whatsappId": "113808194449411@lid",
         "nombre": "Dramamina 1 1"
       }
+    },
+    {
+      "id": "tarea_1773097597349_fsidlh",
+      "grupoId": "grupo_1773097564874_lztu3v",
+      "titulo": "Consulta General",
+      "descripcion": "https://www.instagram.com/reel/DTA_L2CD52O/?igsh=ZTJpeXpmMWpraGhi wooow\n\nhttps://www.instagram.com/reel/DTA_L2CD52O/?igsh=ZTJpeXpmMWpraGhi wooow",
+      "responsable": {
+        "id": "default",
+        "nombre": "Equipo General",
+        "telefono": "(33) 3407 0123",
+        "email": "alex@fgya.com.mx"
+      },
+      "vencimiento": "2026-03-16T23:06:37.349Z",
+      "estatus": "Pendiente",
+      "fechaCreacion": "2026-03-09T23:06:37.349Z",
+      "usuario": {
+        "whatsappId": "5213327622262@c.us",
+        "nombre": "Viviana"
+      }
+    },
+    {
+      "id": "tarea_1773097623654_vfpo2k",
+      "grupoId": "grupo_1773097564874_lztu3v",
+      "titulo": "Consulta General",
+      "descripcion": "https://www.instagram.com/reel/DTA_L2CD52O/?igsh=ZTJpeXpmMWpraGhi wooow\n\nAl?",
+      "responsable": {
+        "id": "default",
+        "nombre": "Equipo General",
+        "telefono": "(33) 3407 0123",
+        "email": "alex@fgya.com.mx"
+      },
+      "vencimiento": "2026-03-16T23:07:03.654Z",
+      "estatus": "Pendiente",
+      "fechaCreacion": "2026-03-09T23:07:03.654Z",
+      "usuario": {
+        "whatsappId": "5213327622262@c.us",
+        "nombre": "Viviana"
+      }
     }
   ],
   "grupos": [
@@ -1917,6 +1955,25 @@
       ],
       "primerMensaje": 1772039088420,
       "ultimoMensaje": 1772039088420,
+      "necesitaTarea": true
+    },
+    {
+      "id": "grupo_1773097564874_lztu3v",
+      "userId": "5213327622262@c.us",
+      "tema": "Consulta General",
+      "especialistaId": "default",
+      "especialista": "Equipo General",
+      "mensajes": [
+        {
+          "texto": "https://www.instagram.com/reel/DTA_L2CD52O/?igsh=ZTJpeXpmMWpraGhi wooow",
+          "timestamp": 1773097564874,
+          "nombreUsuario": "Viviana",
+          "tieneArchivo": false,
+          "archivo": null
+        }
+      ],
+      "primerMensaje": 1773097564874,
+      "ultimoMensaje": 1773097564874,
       "necesitaTarea": true
     }
   ]

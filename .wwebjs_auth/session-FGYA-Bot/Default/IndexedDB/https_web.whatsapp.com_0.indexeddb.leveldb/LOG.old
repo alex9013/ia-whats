@@ -1,0 +1,12 @@
+2026/03/21-10:45:59.731 5448 Reusing MANIFEST C:\Users\alejandro\OneDrive\Whatsapp-ia-main - copia\.wwebjs_auth\session-FGYA-Bot\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/03/21-10:45:59.731 5448 Recovering log #101
+2026/03/21-10:45:59.744 5448 Reusing old log C:\Users\alejandro\OneDrive\Whatsapp-ia-main - copia\.wwebjs_auth\session-FGYA-Bot\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/000101.log 
+2026/03/21-10:46:00.827 3f14 Level-0 table #107: started
+2026/03/21-10:46:00.845 3f14 Level-0 table #107: 472074 bytes OK
+2026/03/21-10:46:00.846 3f14 Delete type=0 #101
+2026/03/21-10:46:00.848 5448 Manual compaction at level-0 from '\x00(\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00)\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/03/21-10:46:00.900 236c Compacting 1@1 + 2@2 files
+2026/03/21-10:46:00.995 236c Generated table #108@1: 39827 keys, 2208949 bytes
+2026/03/21-10:46:01.067 236c Generated table #109@1: 17232 keys, 634687 bytes
+2026/03/21-10:46:01.068 236c Compacted 1@1 + 2@2 files => 2843636 bytes
+2026/03/21-10:46:01.071 236c compacted to: files[ 0 0 2 0 0 0 0 ]
